@@ -8,11 +8,11 @@
 
 # Nexartis Open Source
 
-**Six original builds. Nine credited upstream forks.**
+**17 public repositories: six original builds, nine credited upstream forks, plus our org profile and showcase hub.**
 
 Open-source software from [**Nexartis LLC**](https://nexartis.com) — local-first music and video studios, verifiable edge infrastructure for autonomous agents, native Wayland broadcast playback, and bare-metal Apple Silicon Linux bring-up. Trust infrastructure that stays checkable, never merely asserted.
 
-[Showcase Hub](https://nexartis.github.io/) · [Research Lab](https://nexartis.ai/) · [Company](https://nexartis.com/) · [OzzyDev Essays](https://ozzydev.com/) · [OCME Portal](https://ocmeco.org/)
+[Showcase Hub](https://nexartis.github.io/) · [Research Lab](https://nexartis.ai/) · [Ecosystem Site Map](https://nexartis.ai/sitemap) · [Company](https://nexartis.com/) · [OzzyDev Essays](https://ozzydev.com/) · [OCME Portal](https://ocmeco.org/)
 
 ---
 
@@ -49,7 +49,7 @@ Open-source software from [**Nexartis LLC**](https://nexartis.com) — local-fir
 | [**showrunner-media-studio**](https://github.com/Nexartis/showrunner-media-studio) | Broadcast curation, FFmpeg QC &amp; 24/7 Show Wheels | [nexartis.github.io/showrunner-media-studio](https://nexartis.github.io/showrunner-media-studio/) | MIT |
 | [**homeport**](https://github.com/Nexartis/homeport) | Self-hostable NANDA edge node (DIDs, Ed25519, A2A, MCP, UCP) | [nexartis.github.io/homeport](https://nexartis.github.io/homeport/) | Apache-2.0 |
 | [**homeport-sdk**](https://github.com/Nexartis/homeport-sdk) | Zero-dep TypeScript client (`@nexartis/homeport-sdk`) | [Showcase](https://nexartis.github.io/homeport-sdk/) · [API Docs](https://homeport-sdk.nexartis.com/api/) | Apache-2.0 |
-| [**aimvc-omarchy**](https://github.com/Nexartis/aimvc-omarchy) | **The Omarchy Rocks Player** — Native Qt 6 Wayland player (`v0.5.1` live · v2 7-ch OCME revamp underway) | [nexartis.github.io/aimvc-omarchy](https://nexartis.github.io/aimvc-omarchy/) | MIT |
+| [**aimvc-omarchy**](https://github.com/Nexartis/aimvc-omarchy) | **The Omarchy Rocks Player** — Native Qt 6 Wayland player (`v0.5.1` live · v2 9-ch OCME UX on master) | [nexartis.github.io/aimvc-omarchy](https://nexartis.github.io/aimvc-omarchy/) | MIT |
 | [**aurora-omarchy-bringup**](https://github.com/Nexartis/aurora-omarchy-bringup) | Bare-metal Apple Silicon M4/M5/M5 Pro → Omarchy bring-up &amp; safety kit | [nexartis.github.io/aurora-omarchy-bringup](https://nexartis.github.io/aurora-omarchy-bringup/) | MIT |
 
 ---
