@@ -8,11 +8,19 @@
 
 # Nexartis Open Source
 
-**17 public repositories: six original builds, nine credited upstream forks, plus our org profile and showcase hub.**
+**19 public repositories: nine original builds, eight credited upstream search &amp; agent harness adaptations, plus our org profile and showcase hub.**
 
-Open-source software from [**Nexartis LLC**](https://nexartis.com) — local-first music and video studios, verifiable edge infrastructure for autonomous agents, native Wayland broadcast playback, and bare-metal Apple Silicon Linux bring-up. Trust infrastructure that stays checkable, never merely asserted.
+Open-source software from [**Nexartis LLC**](https://nexartis.com) — local-first post-quantum Linux SDKs, zero-knowledge trust-boundary Cloudflare Workers, native C++20 Wayland broadcast players, creator studios, and bare-metal Apple Silicon Linux bring-up. Trust infrastructure that stays checkable, never merely asserted.
 
-[Showcase Hub](https://nexartis.github.io/) · [Research Lab](https://nexartis.ai/) · [Ecosystem Site Map](https://nexartis.ai/sitemap) · [Company](https://nexartis.com/) · [OzzyDev Essays](https://ozzydev.com/) · [OCME Portal](https://ocmeco.org/)
+[Nexartis Cognition (`nexartis.ai`)](https://nexartis.ai/) · [Voyager Suite (`voyagersuite.com`)](https://voyagersuite.com/) · [Showcase Hub](https://nexartis.github.io/) · [Live Edge Status (`voyager-api.link`)](https://voyager-api.link/) · [OCME Portal (`ocmeco.org`)](https://ocmeco.org/) · [Company (`nexartis.com`)](https://nexartis.com/)
+
+---
+
+> **Open Trust Boundary (MIT) &rarr; Managed Sovereign Convenience:**
+> 1. **Foundation (`OmarchyKit v0.3.2`, MIT):** Post-quantum `X-Wing` (`ML-KEM-768 + X25519`), `ML-DSA-65`, `SQLCipher`, kernel-provenance `omarchy-meshd`, and `Omarchy.UI` Liquid Glass SDK for C++20 / Qt 6 Linux apps.
+> 2. **Blind Edge (`Voyager Edge v1.2.0`, MIT):** Six auditable zero-knowledge Cloudflare Workers (`email-ingress`, `sync-relay`, `key-directory`, `mesh-rendezvous`, `releases-hub`, `content-vault` / `ContentVaultDO`) with 1-Click Eject.
+> 3. **Sovereign Comms (`Voyager Suite`, [`voyagersuite.com`](https://voyagersuite.com/)):** Commercial open-core Unified Single-Corner Cockpit, 13 out-of-process adapters, 37-tool MCP, 50k-node Knowledge Atlas, and Auris voice co-pilot.
+> 4. **Creator-to-Broadcast Media (`MIT`):** [`Open Creator Studio v0.4.0`](https://github.com/Nexartis/open-creator-studio) &rarr; [`Showrunner v1.0.0`](https://github.com/Nexartis/showrunner-media-studio) &rarr; `10`-channel OCME &rarr; [`Omarchy Rocks v2.4.0`](https://github.com/Nexartis/omarchy-rocks) (`C++20`, `38 bezz_*` tools, RAM-only `VaultStreamProxy`) &amp; [`ocme-player`](https://github.com/Nexartis/ocme-player).
 
 ---
 
@@ -41,29 +49,32 @@ Open-source software from [**Nexartis LLC**](https://nexartis.com) — local-fir
 
 ---
 
-## Six Original Repositories (Built by Nexartis)
+## Nine Original Repositories (Built by Nexartis)
 
 | Repository | Focus | Showcase | License |
 | --- | --- | --- | --- |
-| [**open-creator-studio**](https://github.com/Nexartis/open-creator-studio) | Local AI desktop music &amp; video workstation | [nexartis.github.io/open-creator-studio](https://nexartis.github.io/open-creator-studio/) | MIT |
-| [**showrunner-media-studio**](https://github.com/Nexartis/showrunner-media-studio) | Broadcast curation, FFmpeg QC &amp; 24/7 Show Wheels | [nexartis.github.io/showrunner-media-studio](https://nexartis.github.io/showrunner-media-studio/) | MIT |
-| [**homeport**](https://github.com/Nexartis/homeport) | Self-hostable NANDA edge node (DIDs, Ed25519, A2A, MCP, UCP) | [nexartis.github.io/homeport](https://nexartis.github.io/homeport/) | Apache-2.0 |
+| [**omarchy-kit**](https://github.com/Nexartis/omarchy-kit) | PQC `X-Wing` / `ML-DSA-65`, 5-DB `SQLCipher`, `omarchy-meshd`, and `Omarchy.UI` C++20 / Qt 6 SDK (`v0.3.2`) | [nexartis.github.io/omarchy-kit](https://nexartis.github.io/omarchy-kit/) | MIT |
+| [**voyager-edge**](https://github.com/Nexartis/voyager-edge) | Six zero-knowledge Cloudflare Workers (`email-ingress`, `sync-relay`, `key-directory`, `mesh-rendezvous`, `releases-hub`, `content-vault`) with `ContentVaultDO`, odd-tail Merkle proofs &amp; 1-Click Eject (`v1.2.0`) | [nexartis.github.io/voyager-edge](https://nexartis.github.io/voyager-edge/) · [Live Status](https://voyager-api.link/) | MIT |
+| [**omarchy-rocks**](https://github.com/Nexartis/omarchy-rocks) | Native **C++20 / Qt 6 Quick** Wayland player &amp; Agent OS daemon (`v2.4.0` · `10`-channel OCME, `5`-DB SQLCipher, RAM-only `VaultStreamProxy`, `38 bezz_*` tools) | [nexartis.github.io/omarchy-rocks](https://nexartis.github.io/omarchy-rocks/) · [omarchyrocks.com](https://omarchyrocks.com/) | MIT |
+| [**open-creator-studio**](https://github.com/Nexartis/open-creator-studio) | Local AI desktop music &amp; video workstation (`v0.4.0` · `15` models, `103` MCP tools) | [nexartis.github.io/open-creator-studio](https://nexartis.github.io/open-creator-studio/) | MIT |
+| [**showrunner-media-studio**](https://github.com/Nexartis/showrunner-media-studio) | Broadcast curation, FFmpeg QC &amp; 24/7 Show Wheels (`v1.0.0`) | [nexartis.github.io/showrunner-media-studio](https://nexartis.github.io/showrunner-media-studio/) | MIT |
+| [**ocme-player**](https://github.com/Nexartis/ocme-player) | Portable `<ocme-player>` Shadow DOM Web Component, Svelte 5 adapter &amp; cookieless embed edge (`0.1.0-beta.1`) | [nexartis.github.io/ocme-player](https://nexartis.github.io/ocme-player/) | MIT |
+| [**homeport**](https://github.com/Nexartis/homeport) | Self-hostable NANDA edge node (`DIDs`, `Ed25519`, A2A, MCP, UCP, `v1.0.0`) | [nexartis.github.io/homeport](https://nexartis.github.io/homeport/) | Apache-2.0 |
 | [**homeport-sdk**](https://github.com/Nexartis/homeport-sdk) | Zero-dep TypeScript client (`@nexartis/homeport-sdk`) | [Showcase](https://nexartis.github.io/homeport-sdk/) · [API Docs](https://homeport-sdk.nexartis.com/api/) | Apache-2.0 |
-| [**aimvc-omarchy**](https://github.com/Nexartis/aimvc-omarchy) | **The Omarchy Rocks Player** — Native Qt 6 Wayland player (`v2.0.0` live · live OCME + Liquid Glass UX) | [nexartis.github.io/aimvc-omarchy](https://nexartis.github.io/aimvc-omarchy/) | MIT |
-| [**aurora-omarchy-bringup**](https://github.com/Nexartis/aurora-omarchy-bringup) | Bare-metal Apple Silicon M4/M5/M5 Pro → Omarchy bring-up &amp; safety kit | [nexartis.github.io/aurora-omarchy-bringup](https://nexartis.github.io/aurora-omarchy-bringup/) | MIT |
+| [**aurora-omarchy-bringup**](https://github.com/Nexartis/aurora-omarchy-bringup) | Bare-metal Apple Silicon M4/M5/M5 Pro &rarr; Omarchy bring-up &amp; safety kit | [nexartis.github.io/aurora-omarchy-bringup](https://nexartis.github.io/aurora-omarchy-bringup/) | MIT |
 
 ---
 
-## Adapted Upstream Harnesses &amp; Search (9 Forks)
+## Adapted Upstream Search &amp; Agent Harnesses (8 Repositories)
 
-Alongside our six original codebases, we maintain nine public forks adapted for offline Rust code search and Cubicle™ agent execution — credited directly to upstream:
+Alongside our nine original codebases and two org hub repositories (`.github` and `nexartis.github.io`), we maintain eight public adaptations for offline Rust code search and Cubicle™ agent execution — credited directly to upstream:
 
 - [`codesearch`](https://github.com/Nexartis/codesearch) — Rust hybrid vector + BM25 offline AST search MCP server
-- [`nexartis-harness-opencode`](https://github.com/Nexartis/nexartis-harness-opencode) · [`nexartis-harness-codex`](https://github.com/Nexartis/nexartis-harness-codex) · [`nexartis-harness-cline`](https://github.com/Nexartis/nexartis-harness-cline) · [`nexartis-harness-aider`](https://github.com/Nexartis/nexartis-harness-aider) · [`nexartis-harness-goose`](https://github.com/Nexartis/nexartis-harness-goose) · [`nexartis-harness-openhands`](https://github.com/Nexartis/nexartis-harness-openhands) · [`nexartis-harness-openhands-sdk`](https://github.com/Nexartis/nexartis-harness-openhands-sdk) · [`nexartis-harness-grok-build`](https://github.com/Nexartis/nexartis-harness-grok-build)
+- [`nexartis-harness-opencode`](https://github.com/Nexartis/nexartis-harness-opencode) · [`nexartis-harness-codex`](https://github.com/Nexartis/nexartis-harness-codex) · [`nexartis-harness-cline`](https://github.com/Nexartis/nexartis-harness-cline) · [`nexartis-harness-goose`](https://github.com/Nexartis/nexartis-harness-goose) · [`nexartis-harness-openhands`](https://github.com/Nexartis/nexartis-harness-openhands) · [`nexartis-harness-openhands-sdk`](https://github.com/Nexartis/nexartis-harness-openhands-sdk) · [`nexartis-harness-grok-build`](https://github.com/Nexartis/nexartis-harness-grok-build)
 
 ---
 
 ## Contributing &amp; Security
 
-- Follow each public repository's `CONTRIBUTING.md`, license (`MIT` or `Apache-2.0`), default branch (`main`, `master`, or `dev`), and [Code of Conduct](./../CODE_OF_CONDUCT.md).
+- Follow each public repository's `CONTRIBUTING.md`, license (`MIT` or `Apache-2.0`), default branch (`main`, `master`, or `dev`), and [Code of Conduct](https://github.com/Nexartis/.github/blob/dev/CODE_OF_CONDUCT.md).
 - Report security issues privately via GitHub Private Vulnerability Reporting on the repository or email **security@nexartis.com** (never open a public issue).
