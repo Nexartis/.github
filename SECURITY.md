@@ -8,4 +8,4 @@
 ## Hardware &amp; Media Safety Boundaries
 
 - For bare-metal Apple Silicon tooling (`aurora-omarchy-bringup`), never bypass `speakerguardd` protection gates or publish unsanitized hardware receipts containing personal identifiers.
-- For desktop studios (`open-creator-studio`, `showrunner-media-studio`, `aimvc-omarchy`), local loopback bridges enforce `0600` permissions, per-launch nonces, and root path containment.
+- For desktop studios (`open-creator-studio`, `showrunner-media-studio`, `omarchy-rocks`), local loopback bridges enforce `0600` permissions, per-launch nonces, and root path containment.
