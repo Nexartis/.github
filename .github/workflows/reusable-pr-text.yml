@@ -1,0 +1,67 @@
+name: Reusable pr-text
+
+on:
+  workflow_call:
+    inputs:
+      require-sections:
+        description: Require non-empty Tested and Risk lines in the PR body
+        type: boolean
+        default: false
+      tool-ref:
+        description: Commit SHA (recommended) or ref of Nexartis/.github supplying check-pr-text.sh
+        type: string
+        default: dev
+
+permissions: {}
+
+jobs:
+  pr-text:
+    if: github.event.pull_request != null && github.event.pull_request.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout canonical pr-text script
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: Nexartis/.github
+          ref: ${{ inputs.tool-ref }}
+          path: policy
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: .github/scripts
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Verify pr-text checker fails closed
+        run: |
+          set -euo pipefail
+          script="policy/.github/scripts/check-pr-text.sh"
+          if [[ ! -f "$script" ]]; then
+            echo "::error::Canonical pr-text script missing at $script"
+            exit 1
+          fi
+          bash "$script" --self-test
+
+      - name: Collect non-bot PR commit metadata and messages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/commits" --paginate |
+            jq -rs '
+              .[][] | select((.author.type // "") != "Bot") |
+              "\(if (.parents | length) > 1 then "merge" else "commit" end) \(.sha)\nAuthor: \(.commit.author.name // "") <\(.commit.author.email // "")>\nCommitter: \(.commit.committer.name // "") <\(.commit.committer.email // "")>\n\(.commit.message)"
+            ' > "${RUNNER_TEMP}/commits"
+
+      - name: Check pull request text
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_DRAFT: ${{ github.event.pull_request.draft }}
+          REQUIRE_SECTIONS: ${{ inputs.require-sections }}
+          COMMITS_FILE: ${{ runner.temp }}/commits
+        run: bash policy/.github/scripts/check-pr-text.sh
