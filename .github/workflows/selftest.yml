@@ -1,0 +1,85 @@
+name: Organization workflows self-test
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: selftest-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Lint GitHub Actions workflows
+        uses: docker://rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 # 1.7.12
+
+      - name: Lint shell scripts
+        run: shellcheck .github/scripts/check-pr-text.sh
+
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+
+      - name: Install pytest
+        run: python3 -m pip install pytest==8.3.5
+
+      - name: Run agent-hygiene unit tests
+        run: python3 -m pytest .github/scripts/test_agent_hygiene.py
+
+      - name: Run pr-text self-test
+        run: bash .github/scripts/check-pr-text.sh --self-test
+
+      - name: Check repository agent hygiene and action pins
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/check-agent-hygiene.py \
+            --repo-dir . \
+            --repo-name .github \
+            --require-agents-md \
+            --check-action-pins
+
+      - name: Verify workflow templates use pinned actions and permissions
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, re, sys
+          tpl_dir = pathlib.Path("workflow-templates")
+          sha_re = re.compile(r"^[0-9a-f]{40}$")
+          docker_re = re.compile(r"^docker://.+@sha256:[0-9a-f]{64}$")
+          errors = []
+          for wf in sorted(tpl_dir.glob("*.y*ml")):
+              text = wf.read_text(encoding="utf-8")
+              if not re.search(r"^permissions\s*:", text, re.MULTILINE):
+                  errors.append(f"{wf}: missing top-level permissions:")
+              for lineno, line in enumerate(text.splitlines(), 1):
+                  m = re.match(r"^\s*(?:-\s*)?uses:\s*([^\s#]+)", line)
+                  if not m:
+                      continue
+                  val = m.group(1).strip("'\"")
+                  if val.startswith("./"):
+                      continue
+                  if val.startswith("docker://"):
+                      if not docker_re.match(val):
+                          errors.append(f"{wf}:{lineno}: unpinned docker ref {val}")
+                  elif "@" not in val or not sha_re.match(val.rsplit("@", 1)[1]):
+                      errors.append(f"{wf}:{lineno}: unpinned action {val}")
+          if errors:
+              for e in errors:
+                  print(f"::error::{e}")
+              sys.exit(1)
+          print("workflow-templates pin check: OK")
+          PY

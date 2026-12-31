@@ -1,0 +1,84 @@
+name: Reusable agent-hygiene
+
+on:
+  workflow_call:
+    inputs:
+      max-lines:
+        description: Maximum allowed line count for root AGENTS.md
+        type: number
+        default: 100
+      require-agents-md:
+        description: Fail when root AGENTS.md is absent
+        type: boolean
+        default: true
+      check-action-pins:
+        description: Require 40-hex SHA action pins and top-level permissions in workflows
+        type: boolean
+        default: true
+      tool-ref:
+        description: Commit SHA (recommended) or ref of Nexartis/.github supplying check-agent-hygiene.py
+        type: string
+        default: dev
+
+permissions: {}
+
+jobs:
+  agent-hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout target repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: target
+          persist-credentials: false
+
+      - name: Checkout canonical hygiene script
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: Nexartis/.github
+          ref: ${{ inputs.tool-ref }}
+          path: policy
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: .github/scripts
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+
+      - name: Verify hygiene checker fails closed
+        run: |
+          set -euo pipefail
+          script="policy/.github/scripts/check-agent-hygiene.py"
+          if [[ ! -f "$script" ]]; then
+            echo "::error::Canonical checker missing at $script"
+            exit 1
+          fi
+          python3 "$script" --self-test
+
+      - name: Check repository agent hygiene
+        env:
+          MAX_LINES: ${{ inputs.max-lines }}
+          REQUIRE_AGENTS_MD: ${{ inputs.require-agents-md }}
+          CHECK_ACTION_PINS: ${{ inputs.check-action-pins }}
+        run: |
+          set -euo pipefail
+          repo_name="${GITHUB_REPOSITORY#*/}"
+          args=(--repo-dir target --repo-name "$repo_name" --max-lines "$MAX_LINES")
+          if [[ "$REQUIRE_AGENTS_MD" == "true" ]]; then
+            args+=(--require-agents-md)
+          else
+            args+=(--no-require-agents-md)
+          fi
+          if [[ "$CHECK_ACTION_PINS" == "true" ]]; then
+            args+=(--check-action-pins)
+          else
+            args+=(--no-check-action-pins)
+          fi
+          python3 policy/.github/scripts/check-agent-hygiene.py "${args[@]}"

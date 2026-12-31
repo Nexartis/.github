@@ -1,0 +1,47 @@
+name: Reusable license-context
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: Node.js version to install
+        type: string
+        default: '22'
+      script:
+        description: Relative path to the license gate script
+        type: string
+        default: 'scripts/license-gate.mjs'
+
+permissions: {}
+
+jobs:
+  license:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ inputs.node-version }}
+
+      - name: Run license gate
+        env:
+          LICENSE_SCRIPT: ${{ inputs.script }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$LICENSE_SCRIPT" || "$LICENSE_SCRIPT" == /* || "$LICENSE_SCRIPT" == -* || "$LICENSE_SCRIPT" == *".."* || ! "$LICENSE_SCRIPT" =~ ^[A-Za-z0-9._/-]+$ ]]; then
+            echo "::error::Invalid license script path: $LICENSE_SCRIPT"
+            exit 1
+          fi
+          if [[ ! -f "$LICENSE_SCRIPT" ]]; then
+            echo "::error::License gate script not found: $LICENSE_SCRIPT"
+            exit 1
+          fi
+          node -- "$LICENSE_SCRIPT"

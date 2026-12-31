@@ -1,0 +1,108 @@
+name: Reusable authority-conformance
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: Node.js version to install
+        type: string
+        default: '22'
+      pnpm-version:
+        description: Optional pnpm version override (empty uses packageManager)
+        type: string
+        default: ''
+      script-args:
+        description: Optional CLI flags passed to scripts/run-authority-conformance.mjs
+        type: string
+        default: ''
+      svelte-sync:
+        description: Run pnpm exec svelte-kit sync before conformance proofs
+        type: boolean
+        default: false
+      install-ffmpeg:
+        description: Install ffmpeg before running media conformance proofs
+        type: boolean
+        default: false
+      artifact-path:
+        description: Path to conformance JSON report uploaded as an artifact
+        type: string
+        default: 'artifacts/authority-conformance.json'
+    secrets:
+      npm-token:
+        description: Optional GitHub Packages read token for scoped dependencies
+        required: false
+
+permissions: {}
+
+jobs:
+  production-authority:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm (pinned input)
+        if: inputs.pnpm-version != ''
+        uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
+        with:
+          version: ${{ inputs.pnpm-version }}
+
+      - name: Setup pnpm (from packageManager)
+        if: inputs.pnpm-version == ''
+        uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: pnpm
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@nexartis'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.npm-token || github.token }}
+          NPM_TOKEN: ${{ secrets.npm-token || github.token }}
+
+      - name: Install FFmpeg for media conformance proofs
+        if: inputs.install-ffmpeg
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Generate SvelteKit path aliases
+        if: inputs.svelte-sync
+        run: pnpm exec svelte-kit sync
+
+      - name: Run authority conformance proofs
+        env:
+          SCRIPT_ARGS: ${{ inputs.script-args }}
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -n "$SCRIPT_ARGS" ]]; then
+            if [[ "$SCRIPT_ARGS" == *$'\n'* || "$SCRIPT_ARGS" == *$'\r'* || ! "$SCRIPT_ARGS" =~ ^(--[A-Za-z0-9-]+(=[A-Za-z0-9_,./:-]+)?([ ]+|$)|--[A-Za-z0-9-]+[ ]+[A-Za-z0-9_,./:-]+([ ]+|$))*$ ]]; then
+              echo "::error::Rejected unsafe script-args input"
+              exit 1
+            fi
+            read -r -a args <<< "$SCRIPT_ARGS"
+          fi
+          node scripts/run-authority-conformance.mjs "${args[@]}"
+
+      - name: Retain conformance report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: authority-conformance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ inputs.artifact-path }}
+          if-no-files-found: error
+          retention-days: 90
